@@ -51,10 +51,10 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 .bg-mint{background:#2A6A7A url(assets/img/mint.webp) center/cover}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}.rise{display:inline-block;transform-origin:50% 96%;transition:transform 1.9s cubic-bezier(.22,1,.36,1),opacity 1.9s cubic-bezier(.22,1,.36,1),color 1.9s ease}
-.dawnb{transition:filter 2.8s ease}
+.dawnb{transition:opacity 2.8s ease}
 .lit .ck{animation:ck 1.8s linear .2s both}.lit .lh{animation:lh 1.8s linear .2s both}.lit .gl{animation:gl 1.8s ease-out 1.65s both}.lit .hz{animation:hz 2.9s ease .2s both}
 .lt{transition-duration:2.6s !important;transition-timing-function:cubic-bezier(.33,0,.2,1) !important}
-@keyframes ck{0%{opacity:0;stroke-dashoffset:34.2;stroke-width:.9px}2%{opacity:1}78%{opacity:1;stroke-dashoffset:0;stroke-width:1px}83%{opacity:1;stroke-dashoffset:0;stroke-width:1.1px}100%{opacity:0;stroke-dashoffset:0;stroke-width:1.4px}}@keyframes lh{0%{opacity:0;stroke-dashoffset:.8}2%{opacity:1}78%{opacity:1;stroke-dashoffset:-33.4}82%{opacity:0;stroke-dashoffset:-33.4}100%{opacity:0;stroke-dashoffset:-33.4}}@keyframes gl{0%{opacity:1}50%{opacity:1}100%{opacity:0}}@keyframes hz{0%{filter:drop-shadow(0 0 0 rgba(39,230,198,0))}45%{filter:drop-shadow(0 0 .05em rgba(39,230,198,.55))}100%{filter:drop-shadow(0 0 0 rgba(39,230,198,0))}}
+@keyframes ck{0%{opacity:0;stroke-dashoffset:34.2;stroke-width:.9px}2%{opacity:1}78%{opacity:1;stroke-dashoffset:0;stroke-width:1px}83%{opacity:1;stroke-dashoffset:0;stroke-width:1.1px}100%{opacity:0;stroke-dashoffset:0;stroke-width:1.4px}}@keyframes lh{0%{opacity:0;stroke-dashoffset:.8}2%{opacity:1}78%{opacity:1;stroke-dashoffset:-33.4}82%{opacity:0;stroke-dashoffset:-33.4}100%{opacity:0;stroke-dashoffset:-33.4}}@keyframes gl{0%{opacity:1}50%{opacity:1}100%{opacity:0}}@keyframes hz{0%{filter:drop-shadow(0 0 0 rgba(39,230,198,0))}45%{filter:drop-shadow(0 0 .05em rgba(39,230,198,.55))}100%{filter:drop-shadow(0 0 .04em rgba(39,230,198,.45))}}
 .ease{transition:all .45s cubic-bezier(.2,.7,.2,1)}
 .nl:hover{opacity:.65}
 .dprog{position:absolute;left:24px;right:24px;top:11px;height:4px;display:flex;gap:6px;z-index:6;pointer-events:none}
@@ -498,8 +498,9 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 </div>
 <p style="margin-top:48px;padding:20px 0 40px;border-top:1px solid #E4E2DC;font-size:12px;line-height:1.6;color:#5A6672;max-width:900px">Lazarus.ai is not a law firm and does not provide legal advice. We are an independent information service that helps connect consumers with qualified attorneys. Attorneys in our network are independent and solely responsible for legal representation. [State-specific disclosures pending compliance review.] © 2026 Lazarus.ai</p>
 </div>
-<div id="wordband" class="navdark bg-dawn dawnb" style="height:clamp(120px,24vw,360px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;filter:brightness({{wB}})">
-<p class="d" aria-hidden="true" style="display:flex;align-items:flex-end;font-size:clamp(56px,20vw,300px);padding-left:0.07em;line-height:0.78;font-weight:600;letter-spacing:-0.05em;perspective:1100px;perspective-origin:50% -40%">
+<div id="wordband" class="navdark bg-dawn" style="position:relative;height:clamp(120px,24vw,360px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
+<div class="dawnb" aria-hidden="true" style="position:absolute;inset:0;background:#000;opacity:{{wB}};pointer-events:none"></div>
+<p class="d" aria-hidden="true" style="position:relative;display:flex;align-items:flex-end;font-size:clamp(56px,20vw,300px);padding-left:0.07em;line-height:0.78;font-weight:600;letter-spacing:-0.05em;perspective:1100px;perspective-origin:50% -40%">
 <span class="rise {{litCls}}" style="transform:none;opacity:1;color:#ffffff;align-self:flex-end;margin:0 0.12em 0.03em 0"><svg class="hz" viewBox="5 3 38 41" aria-hidden="true" style="display:block;width:0.834em;height:0.9em;overflow:visible"><path class="gl" d="M11 36.6L22.6 26.25Q24 25 25.4 26.25L37 36.6L37 41.6L25.4 31.25Q24 30 22.6 31.25L11 41.6Z" fill="{{accent}}" style="opacity:0;filter:blur(0.6px)"></path><path class="sn" d="M11 36.6V16A13 13 0 0 1 37 16V36.6L25.4 26.25Q24 25 22.6 26.25Z" fill="currentColor" style="transform:translateY({{mkY}});transition:transform 1s cubic-bezier(.22,1,.36,1) {{mkD}}"></path><path d="M5 44V41.6H11L22.6 31.25Q24 30 25.4 31.25L37 41.6H43V44Z" fill="currentColor"></path><path class="ck" d="M11 41.6L22.6 31.25Q24 30 25.4 31.25L37 41.6" fill="none" stroke="{{accent}}" style="opacity:0;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:34.2 80;stroke-dashoffset:34.2;filter:drop-shadow(0 0 0.8px #27E6C6)"></path><path class="lh" d="M11 41.6L22.6 31.25Q24 30 25.4 31.25L37 41.6" fill="none" stroke="#F2FFFC" style="opacity:0;stroke-width:0.55px;stroke-linecap:round;stroke-dasharray:.8 80;stroke-dashoffset:.8;filter:drop-shadow(0 0 0.4px #27E6C6) drop-shadow(0 0 0.9px #27E6C6)"></path></svg></span>
 <span class="rise lt" style="transform:{{wT}};opacity:{{wO}};color:{{wC}};transition-delay:{{ld0}}">L</span>
 <span class="rise lt" style="transform:{{wT}};opacity:{{wO}};color:{{wC}};transition-delay:{{ld1}}">a</span>
@@ -834,8 +835,8 @@ d5Bg: q >= 2 ? '#161F28' : '#ffffff', d5Bd: q >= 1 ? '#161F28' : '#D5DAE1', d5Ck
 o9h: s.out009 ? '72px' : '0px', o9o: s.out009 ? '1' : '0',
 mRes: s.out009 ? '4' : '3', mMed: s.out009 ? '32 days' : '34 days', mVac: s.out009 ? '3' : '2', mVacSub: s.out009 ? 'of 4 resolved' : 'of 3 resolved',
 benchRing: s.bench ? '0 0 0 2px ' + accent : '0 0 0 0 rgba(0,0,0,0)',
-wT: s.risen ? 'rotateX(0deg) translateY(0%)' : 'rotateX(78deg) translateY(3%)', wO: s.risen ? '1' : '0.5',
-wC: s.risen ? '#ffffff' : '#D6E6EA', wB: s.risen ? '1' : '0.7',
+wT: s.risen ? 'rotateX(0deg) translateY(0%)' : 'rotateX(78deg) translateY(3%)', wO: s.risen ? '1' : '0.35',
+wC: s.risen ? '#ffffff' : '#D6E6EA', wB: s.risen ? '0' : '0.3',
 mkY: s.risen ? '0px' : '5.4px', mkD: s.risen ? '1.7s' : '0s',
 ld0: s.risen ? '2.25s' : '0s', ld1: s.risen ? '2.25s' : '0s', ld2: s.risen ? '2.25s' : '0s', ld3: s.risen ? '2.25s' : '0s', ld4: s.risen ? '2.25s' : '0s', ld5: s.risen ? '2.25s' : '0s', ld6: s.risen ? '2.25s' : '0s', litCls: s.risen ? 'lit' : '',
 isIn: s.view === 'incoming', isAcc: s.view === 'accepted', isOut: s.view === 'outcomes',
