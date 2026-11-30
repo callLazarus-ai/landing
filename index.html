@@ -713,8 +713,8 @@ var top = document.getElementById('top'), vh = window.innerHeight || 800, step =
 var scrolled = top ? top.getBoundingClientRect().top < -60 : false;
 for (var i = 1; i <= 4; i++) { var el = document.getElementById('step-' + i); if (el && el.getBoundingClientRect().top < vh * 0.5) step = i; }
 var np = document.getElementById('navpill'), navDark = false;
-if (np && scrolled) { var r = np.getBoundingClientRect(), cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, best = null, ba = Infinity, els = document.querySelectorAll('.navdark,.navlight');
-for (var j = 0; j < els.length; j++) { var b = els[j].getBoundingClientRect(); if (b.left <= cx && b.right >= cx && b.top <= cy && b.bottom >= cy && b.width * b.height < ba) { ba = b.width * b.height; best = els[j]; } }
+if (np && scrolled) { var r = np.getBoundingClientRect(), cy = (r.top + r.bottom) / 2, best = null, ba = Infinity, els = document.querySelectorAll('.navdark,.navlight');
+for (var j = 0; j < els.length; j++) { var b = els[j].getBoundingClientRect(); if (Math.min(b.right, r.right) - Math.max(b.left, r.left) >= r.width * 0.6 && b.top <= cy && b.bottom >= cy && b.width * b.height < ba) { ba = b.width * b.height; best = els[j]; } }
 navDark = !!best && best.classList.contains('navdark'); }
 if (scrolled !== this.state.scrolled || step !== this.state.step || navDark !== this.state.navDark) this.setState({ scrolled: scrolled, step: step, navDark: navDark });
 }
