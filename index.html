@@ -48,6 +48,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 .bg-ribl{background:#F2F1ED url(assets/img/streaks-grey.webp?v=a586b161) center/cover}
 .spot{position:absolute;inset:0;-webkit-mask-image:radial-gradient(620px circle at var(--mx,48.6%) var(--my,420px),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%);mask-image:radial-gradient(620px circle at var(--mx,48.6%) var(--my,420px),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%)}
 .hfade{-webkit-mask-image:linear-gradient(#000 0%,#000 50%,transparent 90%);mask-image:linear-gradient(#000 0%,#000 50%,transparent 90%)}
+.ffade{-webkit-mask-image:linear-gradient(transparent 0%,#000 38%);mask-image:linear-gradient(transparent 0%,#000 38%)}
 .bg-mint{background:#2A6A7A url(assets/img/mint.webp?v=b89a6efa) center/cover}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}.rise{display:inline-block;transform-origin:50% 96%;transition:transform 1.9s cubic-bezier(.22,1,.36,1),opacity 1.9s cubic-bezier(.22,1,.36,1),color 1.9s ease}
@@ -580,7 +581,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 </div>
 </section>
 
-<section id="letter" style="padding:40px 0 120px">
+<section id="letter" style="padding:40px 0 80px">
 <div class="wrap">
 <div data-rv="letter" class="bg-dawn rv {{rv.letter}}" style="border-radius:16px;padding:56px 48px;color:#fff;display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-end">
 <div style="flex:1 1 440px">
@@ -596,8 +597,13 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 </div>
 </section>
 
-<footer id="footer" style="padding:24px 0 0">
-<div class="wrap">
+<footer id="footer">
+<div id="footlite" onMouseMove="{{onFootMove}}" onMouseLeave="{{onFootLeave}}" style="position:relative;padding:64px 0 0">
+<div class="ffade" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:0">
+<div class="bg-ribl" style="position:absolute;inset:0"></div>
+<div id="foot-spot" class="bg-rib spot"></div>
+</div>
+<div class="wrap" style="position:relative;z-index:1">
 <p style="font-size:15px;color:#5A6672">Your case, brought back from the dead.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;margin-top:40px;font-size:15px">
 <div style="display:flex;flex-direction:column;gap:10px;color:#4B5763"><p style="font-weight:600;color:#3A4652">Contact</p><p>Lazarus.ai</p><p>[MAILING ADDRESS]</p><a href="#footer">hello@lazarus.ai</a><p>[PHONE]</p></div>
@@ -606,6 +612,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 <div style="display:flex;flex-direction:column;gap:10px;color:#4B5763"><p style="font-weight:600;color:#3A4652">Company</p><a href="#story">Our story</a><a href="#footer">Careers</a><a href="#footer">Press</a></div>
 </div>
 <p style="margin-top:48px;padding:20px 0 40px;border-top:1px solid #E4E2DC;font-size:12px;line-height:1.6;color:#5A6672;max-width:900px">Lazarus.ai is not a law firm and does not provide legal advice. We are an independent information service that helps connect consumers with qualified attorneys. Attorneys in our network are independent and solely responsible for legal representation. [State-specific disclosures pending compliance review.] © 2026 Lazarus.ai</p>
+</div>
 </div>
 <div id="wordband" class="navdark bg-dawn" style="position:relative;height:clamp(120px,24vw,360px);display:flex;align-items:flex-end;justify-content:center;overflow:hidden">
 <div class="dawnb" aria-hidden="true" style="position:absolute;inset:0;background:#000;opacity:{{wB}};pointer-events:none"></div>
@@ -735,6 +742,8 @@ this.goAccepted = this.setView.bind(this, 'accepted');
 this.goOutcomes = this.setView.bind(this, 'outcomes');
 this.onHeroMove = this.onHeroMove.bind(this);
 this.onHeroLeave = this.onHeroLeave.bind(this);
+this.onFootMove = this.onFootMove.bind(this);
+this.onFootLeave = this.onFootLeave.bind(this);
 this.caseNext = this.caseNext.bind(this);
 this.toggleCase = this.toggleCase.bind(this);
 for (var ci = 0; ci < 6; ci++) this['pick' + ci] = this.pickCase.bind(this, ci);
@@ -769,6 +778,7 @@ else if (!e.isIntersecting) { clearTimeout(self.tw); self.tw = 0; if (self.state
 if (band) this.wio.observe(band);
 }
 this.homeSpot(); this.cx = this.tx; this.cy = this.ty; this.paint();
+this.footHome(); this.fcx = this.fx; this.fcy = this.fy; this.paintF();
 this.measure();
 var scr = document.getElementById('d-screen');
 if (scr) { var sr = scr.getBoundingClientRect(); this.setState({ curX: Math.round(sr.width * 0.62) + 'px', curY: Math.round(sr.height * 0.62) + 'px' }); }
@@ -784,6 +794,7 @@ clearTimeout(this.t0); clearTimeout(this.tc1); clearTimeout(this.tc2);
 if (this.eraf) cancelAnimationFrame(this.eraf);
 if (this.dio) this.dio.disconnect();
 if (this.sraf) cancelAnimationFrame(this.sraf);
+if (this.fraf) cancelAnimationFrame(this.fraf);
 if (this.raf) cancelAnimationFrame(this.raf);
 if (this.io) this.io.disconnect();
 if (this.wio) this.wio.disconnect(); clearTimeout(this.tw);
@@ -801,6 +812,29 @@ var r = e.currentTarget.getBoundingClientRect();
 this.tx = e.clientX - r.left; this.ty = e.clientY - r.top; this.kick();
 }
 onHeroLeave() { this.homeSpot(); this.kick(); }
+footHome() {
+var el = document.getElementById('footlite'); if (!el) return;
+this.fx = el.offsetWidth * 0.8; this.fy = el.offsetHeight * 0.45;
+}
+onFootMove(e) {
+var r = e.currentTarget.getBoundingClientRect();
+this.fx = e.clientX - r.left; this.fy = e.clientY - r.top; this.kickF();
+}
+onFootLeave() { this.footHome(); this.kickF(); }
+kickF() {
+var self = this;
+if (this.reduce) { this.fcx = this.fx; this.fcy = this.fy; this.paintF(); return; }
+if (this.fraf) return;
+var step = function () {
+self.fcx += (self.fx - self.fcx) * 0.1; self.fcy += (self.fy - self.fcy) * 0.1; self.paintF();
+self.fraf = (Math.abs(self.fx - self.fcx) + Math.abs(self.fy - self.fcy) > 0.5) ? requestAnimationFrame(step) : 0;
+};
+this.fraf = requestAnimationFrame(step);
+}
+paintF() {
+if (!this.fspotEl) this.fspotEl = document.getElementById('foot-spot');
+if (this.fspotEl) { this.fspotEl.style.setProperty('--mx', this.fcx + 'px'); this.fspotEl.style.setProperty('--my', this.fcy + 'px'); }
+}
 kick() {
 var self = this;
 if (this.reduce) { this.cx = this.tx; this.cy = this.ty; this.paint(); return; }
@@ -999,7 +1033,7 @@ tInW: s.view === 'incoming' ? '500' : '400', tAccW: s.view === 'accepted' ? '500
 tInSh: s.view === 'incoming' ? '0 1px 2px rgba(0,0,0,0.06)' : 'none', tAccSh: s.view === 'accepted' ? '0 1px 2px rgba(0,0,0,0.06)' : 'none', tOutSh: s.view === 'outcomes' ? '0 1px 2px rgba(0,0,0,0.06)' : 'none',
 sbInBg: s.view === 'incoming' ? '#26313C' : 'transparent', sbAccBg: s.view === 'accepted' ? '#26313C' : 'transparent', sbOutBg: s.view === 'outcomes' ? '#26313C' : 'transparent',
 sbInFg: s.view === 'incoming' ? '#ffffff' : '#8C96A0', sbAccFg: s.view === 'accepted' ? '#ffffff' : '#8C96A0', sbOutFg: s.view === 'outcomes' ? '#ffffff' : '#8C96A0',
-togglePlay: this.togglePlay, onHeroMove: this.onHeroMove, onHeroLeave: this.onHeroLeave, playing: s.playing, paused: !s.playing, playLabel: s.playing ? 'Pause the demo' : 'Play the demo'
+togglePlay: this.togglePlay, onHeroMove: this.onHeroMove, onHeroLeave: this.onHeroLeave, onFootMove: this.onFootMove, onFootLeave: this.onFootLeave, playing: s.playing, paused: !s.playing, playLabel: s.playing ? 'Pause the demo' : 'Play the demo'
 });
 }
 }
