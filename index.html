@@ -62,7 +62,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 .vw{animation:vin .45s cubic-bezier(.2,.7,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
 .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .trk{display:flex;width:max-content;animation:mq 40s linear infinite}.mq:hover .trk{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.trk{animation:none}.ease,.sn,.rise,.dawnb{transition:none !important}.lit .ck,.lit .lh,.lit .gl,.lit .hz{animation:none}.vw{animation:none}.rip{animation:none;opacity:0}}
+.ctab{position:relative;flex:none;background:none;border:0;padding:10px 12px 12px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;min-height:44px;transition:color .3s}.ctab:hover{color:#161F28 !important}.cbar{position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:#0E8C76;transform-origin:left center}@keyframes cpa{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes cpb{from{transform:scaleX(0)}to{transform:scaleX(1)}}.cfade{animation:cf .4s ease both}@keyframes cf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.crow{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:10px;border-top:1px solid #E4E2DC;line-height:1.45}.cdate{font-variant-numeric:tabular-nums;color:#5A6672;font-size:13px;padding-top:1px}.redact{display:inline-block;height:.8em;vertical-align:-.05em;border-radius:2px;background:#161F28}.cchip{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:3px 10px;background:#EEF0F3;color:#3A4652;white-space:nowrap}.vrow{display:grid;grid-template-columns:170px 1fr auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #E4E2DC}.vstat{font-weight:600;font-size:13px}.drow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid #E4E2DC}.drow>span:last-child{text-align:right;font-variant-numeric:tabular-nums}.dchain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.dcard{background:#fff;border:1px solid #E4E2DC;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:150px;line-height:1.4}.dlab{font-size:12px;color:#0E8C76;font-weight:600}.dwhy{font-size:12px;color:#5A6672;margin-top:auto}.scard{background:#F9F8F6;color:#161F28;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45;min-height:252px}.sbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:6px;font-size:14px;font-weight:500;margin-top:auto}.pulse{width:8px;height:8px;border-radius:50%;background:#C98A00;animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}@media (max-width:700px){.ctabs{flex-wrap:wrap;row-gap:0}.ctab{flex:1 1 30%;padding:10px 6px 12px}.vrow .cchip{justify-self:start}.cpanel{height:470px !important}.vrow{grid-template-columns:1fr;gap:4px}.dchain{grid-template-columns:1fr 1fr}.dcard{min-height:0}.crow{grid-template-columns:1fr;gap:2px}}@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.cfade,.cbar,.pulse{animation:none !important}.trk{animation:none}.ease,.sn,.rise,.dawnb{transition:none !important}.lit .ck,.lit .lh,.lit .gl,.lit .hz{animation:none}.vw{animation:none}.rip{animation:none;opacity:0}}
 @media (max-width:760px){.wrap{padding:0 20px}.hide-sm{display:none !important}}
 
 </style>
@@ -373,32 +373,137 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 <h2 class="d" style="font-size:clamp(36px,4.6vw,60px);line-height:1.04;margin-top:14px">Case-in-a-box. Delivered.</h2>
 <p style="margin-top:20px;font-size:18px;line-height:1.6;color:#B4BCC5">Pre-built debt collection cases with verified service defects, precedent, a damages framework, and a client who has already said yes. You pay nothing to receive them.</p>
 </div>
-<div data-rv="aBox" class="rv {{rv.aBox}}" style="margin-top:64px;border-radius:20px;padding:8px;background:#26313C;box-shadow:0 0 0 1px rgba(255,255,255,.06)">
+<div id="casebox" data-rv="aBox" class="rv {{rv.aBox}}" style="margin-top:64px;border-radius:20px;padding:8px;background:#26313C;box-shadow:0 0 0 1px rgba(255,255,255,.06)">
 <div style="display:flex;flex-wrap:wrap;gap:8px">
-<div style="flex:999 1 560px;min-width:0;background:#F9F8F6;color:#161F28;border-radius:14px;padding:28px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-<div><p style="font-size:12px;color:#5A6672">Full case package</p><p class="d" style="font-size:26px;font-weight:600;margin-top:2px">Lazarus 014</p></div>
-<span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;background:#E8FBF6;color:#0E4A40;border-radius:6px;padding:6px 10px"><span style="width:7px;height:7px;border-radius:50%;background:#0E8C76"></span>Client opted in</span>
+<div style="flex:999 1 560px;min-width:0;background:#F9F8F6;color:#161F28;border-radius:14px;padding:26px 28px 24px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<div><p style="font-size:12px;color:#5A6672">Full case package</p><p class="d" style="font-size:26px;font-weight:600;margin-top:2px">Lazarus 014</p><p style="margin-top:4px;font-size:13px;color:#5A6672">Texas · National bank · 94% confidence · $25K–$75K est. damages</p></div>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;background:#E8FBF6;color:#0E4A40;border-radius:6px;padding:6px 10px;white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:#0E8C76"></span>Client opted in</span>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 28px;margin-top:22px;font-size:15px">
-<p data-rv="k1" class="rv {{rv.k1}}" style="display:flex;gap:10px;padding:12px 0;border-top:1px solid #E4E2DC;transition-delay:0.23s"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;color:#0E8C76;margin-top:2px"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg>Court docket with defect indicators highlighted</p>
-<p data-rv="k2" class="rv {{rv.k2}}" style="display:flex;gap:10px;padding:12px 0;border-top:1px solid #E4E2DC;transition-delay:0.31s"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;color:#0E8C76;margin-top:2px"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg>Timeline cross-referenced with address history</p>
-<p data-rv="k3" class="rv {{rv.k3}}" style="display:flex;gap:10px;padding:12px 0;border-top:1px solid #E4E2DC;transition-delay:0.39s"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;color:#0E8C76;margin-top:2px"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg>Violations mapped by statute, with precedent</p>
-<p data-rv="k4" class="rv {{rv.k4}}" style="display:flex;gap:10px;padding:12px 0;border-top:1px solid #E4E2DC;transition-delay:0.47s"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;color:#0E8C76;margin-top:2px"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg>Damages framework: statutory, actual, treble, fees</p>
-<p data-rv="k5" class="rv {{rv.k5}}" style="display:flex;gap:10px;padding:12px 0;border-top:1px solid #E4E2DC;transition-delay:0.55s"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;color:#0E8C76;margin-top:2px"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg>Every defendant in the chain identified</p>
-<p data-rv="k6" class="rv {{rv.k6}}" style="display:flex;gap:10px;padding:12px 0;border-top:1px solid #E4E2DC;transition-delay:0.63s"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex:none;color:#0E8C76;margin-top:2px"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg>Client contact details and signed opt-in</p>
+<div class="ctabs" role="tablist" aria-label="Case file sections" style="display:flex;gap:4px;margin-top:20px;border-bottom:1px solid #E4E2DC">
+<button type="button" role="tab" class="ctab" aria-selected="{{cS0}}" onClick="{{pick0}}" style="color:{{cC0}}">Docket<span class="cbar" style="transform:scaleX({{cX0}});animation:{{cA0}}"></span></button>
+<button type="button" role="tab" class="ctab" aria-selected="{{cS1}}" onClick="{{pick1}}" style="color:{{cC1}}">Timeline<span class="cbar" style="transform:scaleX({{cX1}});animation:{{cA1}}"></span></button>
+<button type="button" role="tab" class="ctab" aria-selected="{{cS2}}" onClick="{{pick2}}" style="color:{{cC2}}">Violations<span class="cbar" style="transform:scaleX({{cX2}});animation:{{cA2}}"></span></button>
+<button type="button" role="tab" class="ctab" aria-selected="{{cS3}}" onClick="{{pick3}}" style="color:{{cC3}}">Damages<span class="cbar" style="transform:scaleX({{cX3}});animation:{{cA3}}"></span></button>
+<button type="button" role="tab" class="ctab" aria-selected="{{cS4}}" onClick="{{pick4}}" style="color:{{cC4}}">Defendants<span class="cbar" style="transform:scaleX({{cX4}});animation:{{cA4}}"></span></button>
+<button type="button" role="tab" class="ctab" aria-selected="{{cS5}}" onClick="{{pick5}}" style="color:{{cC5}}">Opt-in<span class="cbar" style="transform:scaleX({{cX5}});animation:{{cA5}}"></span></button>
+</div>
+<div class="cpanel" role="tabpanel" style="position:relative;height:296px;padding-top:18px;font-size:14px;overflow:hidden">
+<sc-if value="{{cP0}}" hint-placeholder-val="{{ true }}">
+<div class="cfade" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#5A6672"><span>County Court at Law, Texas</span><span>Cause No. <span class="redact" style="width:76px"></span></span></div>
+<div class="crow"><span class="cdate">02/11/2019</span><span>Original petition filed by the plaintiff, a national bank</span></div>
+<div class="crow" style="background:#E8FBF6;border-radius:8px;border-top-color:transparent"><span class="cdate" style="color:#0E4A40">03/04/2019</span><span style="display:flex;flex-direction:column;gap:6px"><span>Return of service: personal service at 2214 <span class="redact" style="width:52px"></span> Ln, 6:40 PM</span><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#0E4A40"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" style="stroke-width:1.6"></circle><path d="M8 4.5v4.2M8 11v.2" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round"></path></svg>Defect: the consumer moved out in July 2018</span></span></div>
+<div class="crow"><span class="cdate">04/15/2019</span><span>Default judgment entered, $6,842.17</span></div>
+<div class="crow"><span class="cdate">09/12/2023</span><span>Writ of garnishment served on the consumer's bank account</span></div>
+</div>
+</sc-if>
+<sc-if value="{{cP1}}" hint-placeholder-val="{{ false }}">
+<div class="cfade" style="display:flex;flex-direction:column;gap:14px">
+<p style="font-size:12px;color:#5A6672">Where the consumer actually lived, against where service was claimed</p>
+<div style="position:relative;padding:6px 0 0">
+<div style="position:relative;height:96px">
+<div style="position:absolute;left:0;top:0;font-size:12px;color:#3A4652;white-space:nowrap">2214 <span class="redact" style="width:36px"></span> Ln · lived here to July 2018</div>
+<div style="position:absolute;left:0;width:50%;top:20px;height:16px;border-radius:4px;background:#161F28"></div>
+<div style="position:absolute;right:0;top:48px;font-size:12px;color:#0E4A40;white-space:nowrap">88 <span class="redact" style="width:36px;background:#0E4A40"></span> Ct · from Aug 2018</div>
+<div style="position:absolute;left:51.7%;right:0;top:68px;height:16px;border-radius:4px;background:#5FD3C3"></div>
+<div style="position:absolute;left:63.3%;top:14px;bottom:-6px;border-left:2px dashed #B45309"></div>
+</div>
+<div style="display:flex;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid #E4E2DC;font-size:12px;color:#5A6672"><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px"><span style="display:inline-flex;align-items:center;gap:8px"><span style="width:0;height:14px;border-left:2px dashed #B45309"></span>Service claimed at the old address, 03/04/2019</span><span style="font-weight:600">7 months after move-out</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="cchip">USPS change of address</span><span class="cchip">Lease end date</span><span class="cchip">Utility transfer</span></div>
+</div>
+</sc-if>
+<sc-if value="{{cP2}}" hint-placeholder-val="{{ false }}">
+<div class="cfade" style="display:flex;flex-direction:column">
+<div class="vrow"><span class="vstat">15 U.S.C. § 1692e</span><span>False affidavit of service used to win the judgment</span><span class="cchip">Sykes v. Mel S. Harris, 2d Cir. 2015</span></div>
+<div class="vrow"><span class="vstat">15 U.S.C. § 1692f</span><span>Collecting on a judgment obtained without service</span><span class="cchip">2 cases cited</span></div>
+<div class="vrow"><span class="vstat">Tex. Fin. Code § 392.304</span><span>Misleading representations in collection</span><span class="cchip">3 cases cited</span></div>
+<div class="vrow"><span class="vstat">Void judgment</span><span>No valid service, so no personal jurisdiction</span><span class="cchip">Bill of review</span></div>
+</div>
+</sc-if>
+<sc-if value="{{cP3}}" hint-placeholder-val="{{ false }}">
+<div class="cfade" style="display:flex;flex-direction:column">
+<div class="drow"><span>Statutory damages, FDCPA § 1692k</span><span>up to $1,000</span></div>
+<div class="drow"><span>Actual: garnished funds</span><span>$6,842</span></div>
+<div class="drow"><span>Actual: bank fees and costs</span><span>$340</span></div>
+<div class="drow"><span>Emotional distress</span><span>assessed by counsel</span></div>
+<div class="drow"><span>Treble, knowing violation (DTPA tie-in)</span><span>up to 3× economic</span></div>
+<div class="drow"><span>Attorney's fees</span><span>fee-shifting</span></div>
+<div class="drow" style="border-top:1px solid #161F28;font-weight:600"><span>Estimated range</span><span style="background:#E8FBF6;color:#0E4A40;border-radius:6px;padding:2px 8px">$25K–$75K</span></div>
+</div>
+</sc-if>
+<sc-if value="{{cP4}}" hint-placeholder-val="{{ false }}">
+<div class="cfade" style="display:flex;flex-direction:column;gap:14px">
+<div class="dchain">
+<div class="dcard"><p class="dlab">Original creditor</p><p>National bank <span class="redact" style="width:44px"></span></p><p class="dwhy">Issued the account</p></div>
+<div class="dcard"><p class="dlab">Debt buyer</p><p><span class="redact" style="width:52px"></span> Funding LLC</p><p class="dwhy">Bought the debt and sued</p></div>
+<div class="dcard"><p class="dlab">Collection law firm</p><p><span class="redact" style="width:48px"></span> &amp; Associates</p><p class="dwhy">Filed the petition, took the default</p></div>
+<div class="dcard"><p class="dlab">Process server</p><p><span class="redact" style="width:48px"></span> Legal Services</p><p class="dwhy">Signed the affidavit of service</p></div>
+</div>
+<p style="font-size:12px;color:#5A6672">Four defendants, each tied to the defect. Names are shown to the firm that accepts the case.</p>
+</div>
+</sc-if>
+<sc-if value="{{cP5}}" hint-placeholder-val="{{ false }}">
+<div class="cfade" style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+<div style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #E4E2DC;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><p style="font-weight:600">Client opt-in</p><span class="cchip" style="background:#E8FBF6;color:#0E4A40">Verified</span></div>
+<p style="font-size:13px;line-height:1.5;color:#3A4652">Agrees to be introduced to your firm and to share this file.</p>
+<svg width="190" height="40" viewBox="0 0 190 40" role="img" aria-label="Client signature" style="display:block"><path d="M6 28c10-14 18-20 22-12s-6 14 2 8 14-18 20-10-4 12 4 8 10-10 16-6 2 8 10 4 12-10 18-6 4 6 12 4 20-6 30-4" fill="none" stroke="#161F28" style="stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"></path><path d="M4 34h180" stroke="#C9CDD2" style="stroke-width:1"></path></svg>
+<p style="font-size:12px;color:#5A6672">Signed by <span class="redact" style="width:64px"></span> · 11/14/2026, 4:02 PM CT</p>
+</div>
+<div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px">
+<div class="drow"><span>Phone</span><span><span class="redact" style="width:56px"></span> 4417</span></div>
+<div class="drow"><span>Email</span><span><span class="redact" style="width:70px"></span></span></div>
+<div class="drow"><span>Best time to reach</span><span>Weekday evenings</span></div>
+<div class="drow"><span>Prefers</span><span>Phone, then email</span></div>
+</div>
+</div>
+</sc-if>
 </div>
 </div>
 <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:8px">
-<div style="flex:1;background:#1C2731;border-radius:14px;padding:24px"><p class="d" style="font-size:44px;font-weight:600;color:#fff">$0</p><p style="margin-top:6px;font-size:15px;color:#B4BCC5">to acquire the case or the client</p></div>
-<div style="flex:1;background:#1C2731;border-radius:14px;padding:24px"><p class="d" style="font-size:44px;font-weight:600;color:#fff">20 to 40 hrs</p><p style="margin-top:6px;font-size:15px;color:#B4BCC5">of associate and paralegal work, done on arrival</p></div>
+<div style="flex:1;background:#1C2731;border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:center"><p class="d" style="font-size:44px;font-weight:600;color:#fff;white-space:nowrap">$0</p><p style="margin-top:6px;font-size:15px;color:#B4BCC5">to acquire the case or the client</p></div>
+<div style="flex:1;background:#1C2731;border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:center"><p class="d" style="font-size:44px;font-weight:600;color:#fff;white-space:nowrap">20–40 hrs</p><p style="margin-top:6px;font-size:15px;color:#B4BCC5">of associate and paralegal work, done on arrival</p></div>
+<div style="flex:1;background:#1C2731;border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:center"><p class="d" style="font-size:44px;font-weight:600;color:#fff;white-space:nowrap">6 of 6</p><p style="margin-top:6px;font-size:15px;color:#B4BCC5">sections complete in every package</p></div>
 </div>
 </div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:64px">
-<div data-rv="a1" class="rv {{rv.a1}}" style="border-top:1px solid rgba(255,255,255,.14);padding-top:22px;transition-delay:0.00s"><p style="color:{{accent}};font-size:14px">1</p><h3 class="d" style="font-size:20px;margin-top:12px">Review anonymized cases</h3><p style="margin-top:10px;font-size:15px;line-height:1.6;color:#AAB2BB">Each arrives as a Lazarus number with plaintiff type, defect, damages range, confidence and state.</p></div>
-<div data-rv="a2" class="rv {{rv.a2}}" style="border-top:1px solid rgba(255,255,255,.14);padding-top:22px;transition-delay:0.12s"><p style="color:{{accent}};font-size:14px">2</p><h3 class="d" style="font-size:20px;margin-top:12px">Accept the ones you want</h3><p style="margin-top:10px;font-size:15px;line-height:1.6;color:#AAB2BB">One click starts outreach. We contact the consumer, and they choose whether to be introduced.</p></div>
-<div data-rv="a3" class="rv {{rv.a3}}" style="border-top:1px solid rgba(255,255,255,.14);padding-top:22px;transition-delay:0.24s"><p style="color:{{accent}};font-size:14px">3</p><h3 class="d" style="font-size:20px;margin-top:12px">Receive the full package</h3><p style="margin-top:10px;font-size:15px;line-height:1.6;color:#AAB2BB">Once they opt in, you get the complete file and go straight from accepted to filing.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:72px">
+<div data-rv="a1" class="rv {{rv.a1}}" style="display:flex;flex-direction:column;gap:20px;transition-delay:0.00s">
+<div class="scard">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong style="font-size:15px">Lazarus 014</strong><span class="cchip">New</span></div>
+<p style="color:#5A6672">Texas · National bank</p>
+<p>Served at an address vacated 7+ months earlier</p>
+<div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">$25K–$75K</span><span style="color:#5A6672">94% confidence</span></div>
+<div class="drow" style="padding:8px 0 0"><span>Consumer</span><span><span class="redact" style="width:72px"></span></span></div>
+<span class="sbtn" style="background:{{accent}};color:#161F28">Accept case</span>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.14);padding-top:18px"><p style="color:{{accent}};font-size:14px">1</p><h3 class="d" style="font-size:20px;margin-top:10px">Review anonymized cases</h3><p style="margin-top:10px;font-size:15px;line-height:1.6;color:#AAB2BB">Each arrives as a Lazarus number with plaintiff type, defect, damages range, confidence and state.</p></div>
+</div>
+<div data-rv="a2" class="rv {{rv.a2}}" style="display:flex;flex-direction:column;gap:20px;transition-delay:0.12s">
+<div class="scard">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong style="font-size:15px">Lazarus 014</strong><span class="cchip" style="background:#FFF4DE;color:#6B4A00">Accepted</span></div>
+<p style="color:#5A6672">Texas · National bank</p>
+<p>Served at an address vacated 7+ months earlier</p>
+<div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">$25K–$75K</span><span style="color:#5A6672">94% confidence</span></div>
+<div class="drow" style="padding:8px 0 0"><span>Consumer</span><span style="display:inline-flex;align-items:center;gap:7px"><span class="pulse"></span>Letter sent, awaiting reply</span></div>
+<span class="sbtn" style="background:#EEF0F3;color:#3A4652">Accepted<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></span>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.14);padding-top:18px"><p style="color:{{accent}};font-size:14px">2</p><h3 class="d" style="font-size:20px;margin-top:10px">Accept the ones you want</h3><p style="margin-top:10px;font-size:15px;line-height:1.6;color:#AAB2BB">One click starts outreach. We contact the consumer, and they choose whether to be introduced.</p></div>
+</div>
+<div data-rv="a3" class="rv {{rv.a3}}" style="display:flex;flex-direction:column;gap:20px;transition-delay:0.24s">
+<div class="scard">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong style="font-size:15px">Lazarus 014</strong><span class="cchip" style="background:#E8FBF6;color:#0E4A40">Client opted in</span></div>
+<p style="color:#5A6672">Texas · National bank</p>
+<p>Served at an address vacated 7+ months earlier</p>
+<div style="display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600">$25K–$75K</span><span style="color:#5A6672">94% confidence</span></div>
+<div class="drow" style="padding:8px 0 0"><span>Consumer</span><span>Contact unlocked</span></div>
+<span class="sbtn" style="background:#161F28;color:#F9F8F6">Open full package<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></span>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.14);padding-top:18px"><p style="color:{{accent}};font-size:14px">3</p><h3 class="d" style="font-size:20px;margin-top:10px">Receive the full package</h3><p style="margin-top:10px;font-size:15px;line-height:1.6;color:#AAB2BB">Once they opt in, you get the complete file and go straight from accepted to filing.</p></div>
+</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;margin-top:56px">
 <a class="btn" href="#footer" style="display:inline-flex;align-items:center;gap:16px;min-height:50px;padding:6px 6px 6px 20px;border-radius:6px;background:{{accent}};color:#161F28;font-size:15px;font-weight:500">Become a partner firm<span style="display:inline-flex;width:36px;height:36px;border-radius:4px;background:#161F28;color:#fff;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></span></a>
@@ -415,8 +520,8 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 <p style="font-size:16px;line-height:1.7;color:#4B5763">A collector's right to collect a real debt doesn't include the right to mislead a court. When service was proper, a judgment passes our review with no flag, and that creditor has nothing to worry about. We only surface cases where someone swore a person was served when they weren't.</p>
 <a class="btn" href="#story" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:6px;background:#161F28;color:#fff;font-size:15px;font-weight:500;margin-top:8px">Why we built Lazarus</a>
 </div>
-<div class="bg-dawn" style="flex:1 1 440px;min-height:380px;display:flex;align-items:flex-end;padding:40px">
-<p class="d" style="font-size:clamp(30px,3.4vw,46px);line-height:1.05;color:#fff">Not anti-creditor.<br>Anti-fraud.</p>
+<div class="bg-dawn" style="flex:1 1 440px;min-height:380px;display:flex;align-items:center;justify-content:center;padding:40px 40px 130px">
+<p class="d" style="font-size:clamp(30px,3.4vw,46px);line-height:1.05;color:#fff;text-align:center">Not anti-creditor.<br>Anti-fraud.</p>
 </div>
 </div>
 </div>
@@ -616,7 +721,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { hidden: { hA: true, hB: true, hDash: true, hTrust: true }, scrolled: false, navDark: false, step: 1, playing: true, risen: false, view: 'incoming', s14: 0, drawer: false, acc14: false, sel009: false, s009: 0, out009: false, bench: false, toastText: 'New validated case', toastOn: false, curX: '60%', curY: '320px', clicking: false, demoStep: 0, manual: false };
+this.state = { caseTab: 0, caseAuto: true, caseOn: false, cpFlip: false, hidden: { hA: true, hB: true, hDash: true, hTrust: true }, scrolled: false, navDark: false, step: 1, playing: true, risen: false, view: 'incoming', s14: 0, drawer: false, acc14: false, sel009: false, s009: 0, out009: false, bench: false, toastText: 'New validated case', toastOn: false, curX: '60%', curY: '320px', clicking: false, demoStep: 0, manual: false };
 this.tick = this.tick.bind(this);
 this.buildSteps();
 this.togglePlay = this.togglePlay.bind(this);
@@ -626,6 +731,8 @@ this.goAccepted = this.setView.bind(this, 'accepted');
 this.goOutcomes = this.setView.bind(this, 'outcomes');
 this.onHeroMove = this.onHeroMove.bind(this);
 this.onHeroLeave = this.onHeroLeave.bind(this);
+this.caseNext = this.caseNext.bind(this);
+for (var ci = 0; ci < 6; ci++) this['pick' + ci] = this.pickCase.bind(this, ci);
 }
 componentDidMount() {
 this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -667,6 +774,7 @@ this.dio.observe(scr);
 if (this.reduce) this.setState({ playing: false, s14: 2 }); else { this.idx = -1; this.elapsed = 0; this.startDemo(); }
 }
 componentWillUnmount() {
+clearTimeout(this.ct);
 clearTimeout(this.t0); clearTimeout(this.tc1); clearTimeout(this.tc2);
 if (this.eraf) cancelAnimationFrame(this.eraf);
 if (this.dio) this.dio.disconnect();
@@ -709,6 +817,8 @@ var self = this;
 if (this.raf) return;
 this.raf = requestAnimationFrame(function () { self.raf = 0; self.measure(); });
 }
+pickCase(i) { clearTimeout(this.ct); this.setState({ caseTab: i, caseAuto: false }); }
+caseNext() { if (!this.state.caseAuto) return; this.setState({ caseTab: (this.state.caseTab + 1) % 6, cpFlip: !this.state.cpFlip }); this.ct = setTimeout(this.caseNext, 4500); }
 measure() {
 var top = document.getElementById('top'), vh = window.innerHeight || 800, step = 1;
 var scrolled = top ? top.getBoundingClientRect().top < -60 : false;
@@ -717,6 +827,7 @@ var np = document.getElementById('navpill'), navDark = false;
 if (np && scrolled) { var r = np.getBoundingClientRect(), cy = (r.top + r.bottom) / 2, best = null, ba = Infinity, els = document.querySelectorAll('.navdark');
 for (var j = 0; j < els.length; j++) { var b = els[j].getBoundingClientRect(); if (Math.min(b.right, r.right) - Math.max(b.left, r.left) >= r.width * 0.6 && b.top <= cy && b.bottom >= cy && b.width * b.height < ba) { ba = b.width * b.height; best = els[j]; } }
 navDark = !!best && best.classList.contains('navdark'); }
+if (!this.state.caseOn) { var cb = document.getElementById('casebox'); if (cb && cb.getBoundingClientRect().top < vh * 0.7) { if (this.reduce) this.setState({ caseOn: true, caseAuto: false }); else { this.setState({ caseOn: true }); this.ct = setTimeout(this.caseNext, 4500); } } }
 if (scrolled !== this.state.scrolled || step !== this.state.step || navDark !== this.state.navDark) this.setState({ scrolled: scrolled, step: step, navDark: navDark });
 }
 buildSteps() {
@@ -797,7 +908,9 @@ var accent = this.props.accent ?? '#27E6C6';
 var s = this.state, h = s.hidden || {}, rv = {}, p = s.s14, sc = s.scrolled, q = s.s009, dk = sc && !s.navDark;
 ['hA','hB','hDash','hTrust','sHead','s1','s2','s3','howHead','c1','c2','c3','c4','aHead','aBox','k1','k2','k3','k4','k5','k6','a1','a2','a3','fraud','stHead','g1','g2','g3','g4','pHead','z1','z2','z3','pTable','quote','letter'].forEach(function (k) { rv[k] = h[k] ? '' : 'in'; });
 var on = '#161F28', off = '#6A747E';
-return {
+var ct = s.caseTab, cv = {};
+for (var ci = 0; ci < 6; ci++) { var cOn = ct === ci; cv['cP' + ci] = cOn; cv['cS' + ci] = cOn ? 'true' : 'false'; cv['cC' + ci] = cOn ? '#161F28' : '#5A6672'; cv['pick' + ci] = this['pick' + ci]; cv['cX' + ci] = cOn ? (s.caseAuto ? (s.caseOn ? '1' : '0') : '1') : '0'; cv['cA' + ci] = (cOn && s.caseAuto && s.caseOn) ? ((s.cpFlip ? 'cpa' : 'cpb') + ' 4.5s linear both') : 'none'; }
+return Object.assign(cv, {
 accent: accent, rv: rv,
 navPad: sc ? '10px 16px' : '0px 0px', navMax: sc ? '1240px' : '100vw',
 navBg: sc ? (dk ? 'rgba(22,31,40,0.96)' : 'rgba(249,248,246,0.96)') : 'rgba(249,248,246,0)', navBlur: sc ? 'blur(10px)' : 'none', navFg: dk ? '#F9F8F6' : '#161F28',
@@ -849,7 +962,7 @@ tInSh: s.view === 'incoming' ? '0 1px 2px rgba(0,0,0,0.06)' : 'none', tAccSh: s.
 sbInBg: s.view === 'incoming' ? '#26313C' : 'transparent', sbAccBg: s.view === 'accepted' ? '#26313C' : 'transparent', sbOutBg: s.view === 'outcomes' ? '#26313C' : 'transparent',
 sbInFg: s.view === 'incoming' ? '#ffffff' : '#8C96A0', sbAccFg: s.view === 'accepted' ? '#ffffff' : '#8C96A0', sbOutFg: s.view === 'outcomes' ? '#ffffff' : '#8C96A0',
 togglePlay: this.togglePlay, onHeroMove: this.onHeroMove, onHeroLeave: this.onHeroLeave, playing: s.playing, paused: !s.playing, playLabel: s.playing ? 'Pause the demo' : 'Play the demo'
-};
+});
 }
 }
 window.__lz = window.__mountDC(Component, document.getElementById('lz-template'), document.getElementById('app'));
