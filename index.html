@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="/og-image.jpg">
 <link rel="preload" href="assets/fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/ribbons-light.webp" as="image">
+<link rel="preload" href="assets/img/streaks-grey.webp" as="image">
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2')}
@@ -44,9 +44,9 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 .bg-deep{background:#1A3150 url(assets/img/deep.webp) center/cover}
 .bg-streaks{background:#13202F url(assets/img/streaks.webp) center/cover}
 .bg-dawn{background:#13202F url(assets/img/dawn.webp) center bottom/cover}
-.bg-rib{background:#E3F6F1 url(assets/img/ribbons.webp) center/cover}
-.bg-ribl{background:#F2F1ED url(assets/img/ribbons-light.webp) center/cover}
-.spot{position:absolute;inset:0;-webkit-mask-image:radial-gradient(620px circle at var(--mx,78%) var(--my,16%),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%);mask-image:radial-gradient(620px circle at var(--mx,78%) var(--my,16%),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%)}
+.bg-rib{background:#F2F1ED url(assets/img/streaks-tint.webp) center/cover}
+.bg-ribl{background:#F2F1ED url(assets/img/streaks-grey.webp) center/cover}
+.spot.on{opacity:1}.spot{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;-webkit-mask-image:radial-gradient(620px circle at var(--mx,78%) var(--my,16%),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%);mask-image:radial-gradient(620px circle at var(--mx,78%) var(--my,16%),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%)}
 .hfade{-webkit-mask-image:linear-gradient(#000 0%,#000 50%,transparent 90%);mask-image:linear-gradient(#000 0%,#000 50%,transparent 90%)}
 .bg-mint{background:#2A6A7A url(assets/img/mint.webp) center/cover}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -796,9 +796,11 @@ this.tx = el.offsetWidth * 0.78; this.ty = Math.min(el.offsetHeight * 0.18, 240)
 }
 onHeroMove(e) {
 var r = e.currentTarget.getBoundingClientRect();
-this.tx = e.clientX - r.left; this.ty = e.clientY - r.top; this.kick();
+this.tx = e.clientX - r.left; this.ty = e.clientY - r.top;
+if (!this.spotOn) { this.spotOn = true; this.cx = this.tx; this.cy = this.ty; var sp = document.getElementById('hero-spot'); if (sp) sp.classList.add('on'); }
+this.kick();
 }
-onHeroLeave() { this.homeSpot(); this.kick(); }
+onHeroLeave() { this.spotOn = false; var sp = document.getElementById('hero-spot'); if (sp) sp.classList.remove('on'); }
 kick() {
 var self = this;
 if (this.reduce) { this.cx = this.tx; this.cy = this.ty; this.paint(); return; }
