@@ -46,7 +46,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 .bg-dawn{background:#13202F url(assets/img/dawn.webp) center bottom/cover}
 .bg-rib{background:#F2F1ED url(assets/img/streaks-tint.webp) center/cover}
 .bg-ribl{background:#F2F1ED url(assets/img/streaks-grey.webp) center/cover}
-.spot.on{opacity:1}.spot{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;-webkit-mask-image:radial-gradient(620px circle at var(--mx,78%) var(--my,16%),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%);mask-image:radial-gradient(620px circle at var(--mx,78%) var(--my,16%),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%)}
+.spot{position:absolute;inset:0;-webkit-mask-image:radial-gradient(620px circle at var(--mx,48.6%) var(--my,420px),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%);mask-image:radial-gradient(620px circle at var(--mx,48.6%) var(--my,420px),#000 0%,rgba(0,0,0,.6) 36%,transparent 70%)}
 .hfade{-webkit-mask-image:linear-gradient(#000 0%,#000 50%,transparent 90%);mask-image:linear-gradient(#000 0%,#000 50%,transparent 90%)}
 .bg-mint{background:#2A6A7A url(assets/img/mint.webp) center/cover}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -792,15 +792,15 @@ window.removeEventListener('resize', this.onScroll);
 }
 homeSpot() {
 var el = document.getElementById('top'); if (!el) return;
-this.tx = el.offsetWidth * 0.78; this.ty = Math.min(el.offsetHeight * 0.18, 240);
+var h = el.querySelector('h1');
+if (h) { var r = el.getBoundingClientRect(), b = h.getBoundingClientRect(); this.tx = b.right - r.left - b.width * 0.13; this.ty = b.top - r.top + b.height * 0.82; }
+else { this.tx = el.offsetWidth * 0.49; this.ty = 420; }
 }
 onHeroMove(e) {
 var r = e.currentTarget.getBoundingClientRect();
-this.tx = e.clientX - r.left; this.ty = e.clientY - r.top;
-if (!this.spotOn) { this.spotOn = true; this.cx = this.tx; this.cy = this.ty; var sp = document.getElementById('hero-spot'); if (sp) sp.classList.add('on'); }
-this.kick();
+this.tx = e.clientX - r.left; this.ty = e.clientY - r.top; this.kick();
 }
-onHeroLeave() { this.spotOn = false; var sp = document.getElementById('hero-spot'); if (sp) sp.classList.remove('on'); }
+onHeroLeave() { this.homeSpot(); this.kick(); }
 kick() {
 var self = this;
 if (this.reduce) { this.cx = this.tx; this.cy = this.ty; this.paint(); return; }
