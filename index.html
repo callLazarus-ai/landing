@@ -959,7 +959,7 @@ this.setState({ playing: true, manual: false }, function () { if (fresh) { self.
 }
 renderVals() {
 var accent = this.props.accent ?? '#27E6C6';
-var s = this.state, h = s.hidden || {}, rv = {}, p = s.s14, sc = s.scrolled, q = s.s009, dk = !s.navDark;
+var s = this.state, h = s.hidden || {}, rv = {}, p = s.s14, sc = s.scrolled, q = s.s009, dk = true;
 ['hA','hB','hDash','hTrust','sHead','s1','s2','s3','howHead','c1','c2','c3','c4','aHead','aBox','k1','k2','k3','k4','k5','k6','a1','a2','a3','fraud','stHead','g1','g2','g3','g4','pHead','z1','z2','z3','pTable','quote','letter'].forEach(function (k) { rv[k] = h[k] ? '' : 'in'; });
 var on = '#161F28', off = '#6A747E';
 var ct = s.caseTab, cv = {}, building = s.caseAuto && s.caseOn && !s.caseDone, waiting = s.caseAuto && !s.caseOn, finished = !s.caseAuto || s.caseDone;
@@ -985,9 +985,9 @@ cv.chipBg = finished ? '#E8FBF6' : '#FFF4DE'; cv.chipFg = finished ? '#0E4A40' :
 return Object.assign(cv, {
 accent: accent, rv: rv,
 navPad: '10px 16px', navMax: '1240px',
-navBg: sc ? (dk ? 'rgba(22,31,40,0.96)' : 'rgba(249,248,246,0.96)') : 'rgba(22,31,40,0.72)', navBlur: sc ? 'blur(10px)' : 'blur(18px) saturate(1.4)', navFg: dk ? '#F9F8F6' : '#161F28',
-navRad: sc ? '12px' : '16px', navInner: '10px 20px',
-navShadow: sc ? '0 18px 40px -18px rgba(10,18,28,0.55)' : 'inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 0 1px rgba(255,255,255,0.08), 0 14px 34px -16px rgba(10,18,28,0.5)',
+navBg: 'rgba(22,31,40,0.72)', navBlur: 'blur(18px) saturate(1.4)', navFg: dk ? '#F9F8F6' : '#161F28',
+navRad: '16px', navInner: '10px 20px',
+navShadow: 'inset 0 1px 0 rgba(255,255,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.13), 0 14px 34px -16px rgba(10,18,28,0.5)',
 navChev: sc ? '#161F28' : '#FFFFFF', fpBg: (sc || dk) ? 'transparent' : '#ffffff', fpBorder: dk ? 'rgba(255,255,255,0.3)' : 'rgba(22,31,40,0.22)',
 c1: s.step === 1 ? on : off, c2: s.step === 2 ? on : off, c3: s.step === 3 ? on : off, c4: s.step === 4 ? on : off,
 f1: s.step === 1 ? '20px' : '17px', f2: s.step === 2 ? '20px' : '17px', f3: s.step === 3 ? '20px' : '17px', f4: s.step === 4 ? '20px' : '17px',
