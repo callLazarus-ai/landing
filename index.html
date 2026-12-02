@@ -89,7 +89,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 </nav>
 <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
 <a class="btn hide-sm" href="#attorneys" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid {{fpBorder}};border-radius:6px;font-size:15px;font-weight:500;background:{{fpBg}};color:{{navFg}};transition:all .45s">Firm portal</a>
-<a class="btn" href="#letter" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;font-size:15px;font-weight:500;background:{{accent}};color:#161F28">Got a Lazarus letter?</a>
+<a class="btn" href="#check" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;font-size:15px;font-weight:500;background:{{accent}};color:#161F28">Got a Lazarus letter?</a>
 </div>
 </div>
 </div>
@@ -138,7 +138,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 <p style="margin-top:8px;font-size:15px;line-height:1.55;color:#4B5763">Enter the reference number printed at the top of your letter.</p>
 <label for="lzref" style="display:block;margin-top:20px;font-size:13px;font-weight:500;color:#3A4652">Reference number</label>
 <input id="lzref" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. LZ-4821-TX" style="margin-top:8px;width:100%;min-height:50px;border:1px solid #D9D6CF;border-radius:8px;padding:0 14px;font:inherit;font-size:16px;background:#FBFAF7;color:#161F28">
-<a class="btn" href="#letter" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:6px 6px 6px 20px;border-radius:8px;background:#161F28;color:#fff;font-size:15px;font-weight:500">Check it<span style="display:inline-flex;width:38px;height:38px;border-radius:6px;background:{{accent}};color:#161F28;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></span></a>
+<a class="btn" href="#check" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:6px 6px 6px 20px;border-radius:8px;background:#161F28;color:#fff;font-size:15px;font-weight:500">Check it<span style="display:inline-flex;width:38px;height:38px;border-radius:6px;background:{{accent}};color:#161F28;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></span></a>
 <p style="margin-top:14px;font-size:13px;line-height:1.5;color:#5A6672">We only ask for the reference number and your ZIP code.</p>
 </div>
 <div style="background:#161F28;color:#F9F8F6;border-radius:14px;padding:28px">
@@ -320,22 +320,6 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 </div>
 </section>
 
-<section id="letter" style="padding:40px 0 80px">
-<div class="wrap">
-<div data-rv="letter" class="rv {{rv.letter}}" style="background:linear-gradient(90deg,rgba(249,248,246,.94) 0%,rgba(249,248,246,.8) 48%,rgba(249,248,246,.25) 100%),#F2F1ED url(assets/img/streaks-tint.webp?v=b22888d8) center/cover;border:1px solid #E4E2DC;box-shadow:0 30px 60px -40px rgba(22,31,40,.3);border-radius:16px;padding:56px 48px;color:#161F28;display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-end">
-<div style="flex:1 1 440px">
-<h2 class="d" style="font-size:clamp(34px,4vw,54px);line-height:1.05">Got a Lazarus letter?</h2>
-<p style="margin-top:18px;font-size:17px;line-height:1.6;color:#3A4652;max-width:520px">It's not a bill, and it's not from a collector. It means we found a possible problem with a court case involving you, and an attorney is ready to look at it.</p>
-<p style="margin-top:14px;font-size:14px;line-height:1.6;color:#3A4652;max-width:520px">Have the reference number from your letter handy. We will never ask you for a password, a card number or a payment.</p>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:12px">
-<a class="btn" href="#letter" style="display:inline-flex;align-items:center;gap:16px;min-height:50px;padding:6px 6px 6px 20px;border-radius:6px;background:{{accent}};color:#161F28;font-size:15px;font-weight:500">Respond to your letter<span style="display:inline-flex;width:36px;height:36px;border-radius:4px;background:#161F28;color:#fff;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"></path></svg></span></a>
-<a href="#letter" style="display:inline-flex;align-items:center;min-height:50px;padding:0 18px;border-radius:6px;border:1px solid rgba(22,31,40,.28);color:#161F28;background:rgba(255,255,255,.6);font-size:15px;font-weight:500">Call [PHONE]</a>
-</div>
-</div>
-</div>
-</section>
-
 <section class="navdark" id="attorneys" style="background:linear-gradient(rgba(19,32,47,.6) 0%,rgba(19,32,47,.82) 52%,#13202F 80%),#13202F url(assets/img/streaks.webp?v=ebef23e7) center/cover;color:#F9F8F6;padding:120px 0 128px">
 <div class="wrap">
 <div data-rv="aHead" class="rv {{rv.aHead}}" style="text-align:center;max-width:760px;margin:0 auto">
@@ -474,7 +458,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#243D66}
 <div class="wrap" style="position:relative;z-index:1">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;margin-top:40px;font-size:15px">
 <div style="display:flex;flex-direction:column;gap:10px;color:#4B5763"><p style="font-weight:600;color:#3A4652">Contact</p><p>[MAILING ADDRESS]</p><a href="#footer">hello@lazarus.ai</a><p>Lazarus.ai</p><p>[PHONE]</p></div>
-<div style="display:flex;flex-direction:column;gap:10px;color:#4B5763"><p style="font-weight:600;color:#3A4652">Got a letter?</p><a href="#letter">Respond to your letter</a><a href="#pricing">What it costs</a><a href="#how">How it works</a><a href="#footer">Privacy</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;color:#4B5763"><p style="font-weight:600;color:#3A4652">Got a letter?</p><a href="#check">Respond to your letter</a><a href="#pricing">What it costs</a><a href="#how">How it works</a><a href="#footer">Privacy</a></div>
 <div style="display:flex;flex-direction:column;gap:10px;color:#4B5763"><p style="font-weight:600;color:#3A4652">For attorneys</p><a href="#attorneys">Become a partner firm</a><a href="#attorneys">Case packages</a><a href="#attorneys">Firm portal</a></div>
 <div style="display:flex;flex-direction:column;gap:10px;color:#4B5763"><p style="font-weight:600;color:#3A4652">Company</p><a href="#story">Our story</a><a href="#footer">Careers</a><a href="#footer">Press</a></div>
 </div>
